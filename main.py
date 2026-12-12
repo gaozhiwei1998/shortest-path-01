@@ -5,6 +5,15 @@ non-negative integer weights. Input: N M Q, then M edges u v w, then
 Q queries s t. Output per query: exact minimum total weight, or -1.
 Queries sharing a source share one Dijkstra run, which stops once
 every target for that source is settled.
+
+Design notes: reading all integers at once beats line-by-line
+parsing on large inputs. Adjacency as a list of lists keeps the
+sparse graph compact. Grouping queries by source turns repeated
+questions into one search each. Stopping when the last wanted
+target settles avoids exploring the rest of the graph. A stamp
+array marks distances from the current run, so clearing state
+between sources costs nothing. Unreachable targets stay minus
+one, and a target equal to its source settles at zero.
 """
 import sys
 from heapq import heappush, heappop
